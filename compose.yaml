@@ -37,6 +37,14 @@ services:
       # - CONNECTION_STRING=Host=basketdb;Port=5432;Database=basket;Username=test;Password=test;
     volumes:
       - basketdb_data:/var/lib/postgresql/data
+  redis:
+    container_name: redis
+    image: redis:latest
+    ports:
+      - 6379:6379
+    volumes:
+      - redis_data:/data
 volumes:
   catalogdb_data:
   basketdb_data:
+  redis_data:

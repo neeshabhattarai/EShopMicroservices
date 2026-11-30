@@ -15,3 +15,4 @@ global using BuildingBlocks.Exceptions.Handler;
 global using Basket.Api.Data;
 global using Basket.Api.Exception;
 global using FluentValidation;
+global using StackExchange.Redis;

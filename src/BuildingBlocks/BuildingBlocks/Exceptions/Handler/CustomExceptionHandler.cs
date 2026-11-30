@@ -13,10 +13,10 @@ public class CustomExceptionHandler : IExceptionHandler
         (string title, string details, int statusCode) details = exception switch
         {
             NotFoundException => ("Not Found", exception.Message, StatusCodes.Status404NotFound),
-            FluentValidation.ValidationException validationTestException=> ("Validation Error", string.Join(", ", validationTestException.Errors.Select(x => x.ErrorMessage)), StatusCodes.Status400BadRequest),
+            FluentValidation.ValidationException validationTestException => ("Validation Error", string.Join(", ", validationTestException.Errors.Select(x => x.ErrorMessage)), StatusCodes.Status400BadRequest),
             _ => ("Internal Server Error", exception.Message, StatusCodes.Status500InternalServerError)
         };
-        ProblemDetails problemDetails = new ()
+        ProblemDetails problemDetails = new()
         {
             Title = details.title,
             Detail = details.details,
