@@ -1,13 +1,19 @@
-using BuildingBlocks.CQRS;
 
 namespace Basket.Api.Basket.GetBasket;
-
-public record GetBasketQuery(string UserName) : IQuery<GetBasketResultHandler>;
-public record GetBasketResultHandler(ShoppingCart basket);
-public class GetBasketHandler : IQueryHandler<GetBasketQuery, GetBasketResultHandler>
+public record GetBasketQuery(string UserName) : IQuery<GetBasketResult>;
+public record GetBasketResult(ShoppingCart Basket);
+public class GetBasketValidator:AbstractValidator<GetBasketQuery>
 {
-    public Task<GetBasketResultHandler> Handle(GetBasketQuery request, CancellationToken cancellationToken)
+    public GetBasketValidator()
     {
-        return Task.FromResult(new GetBasketResultHandler(new ShoppingCart(request.UserName)));
+        RuleFor(x => x.UserName).NotEmpty().WithMessage("UserName is required");
+    }
+}
+public class GetBasketHandler(IBasketRepository basketRepository) : IQueryHandler<GetBasketQuery, GetBasketResult>
+{
+    public async Task<GetBasketResult> Handle(GetBasketQuery request, CancellationToken cancellationToken)
+    {
+        var basket = await basketRepository.GetBasket(request.UserName);
+        return new GetBasketResult(basket);
     }
 }

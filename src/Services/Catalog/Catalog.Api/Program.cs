@@ -8,7 +8,7 @@ builder.Services.AddProblemDetails();
 builder.Services.AddMediatR((c) =>
 {
     c.RegisterServicesFromAssembly(typeof(Program).Assembly);
-    c.AddBehavior(typeof(IPipelineBehavior<,>), typeof(ValidatorBehavior<,>));
+    c.AddBehavior(typeof(IPipelineBehavior<,>), typeof(ValidatorBehaviour<,>));
     c.AddOpenBehavior(typeof(LoggerGlobal<,>));
 });
 builder.Services.AddCarter();
@@ -16,7 +16,7 @@ builder.Services.AddMarten(opts =>
 {
     opts.Connection(builder.Configuration.GetConnectionString("Default")!);
 }).UseLightweightSessions().InitializeWith<SeedData>();
-builder.Services.AddExceptionHandler<CustomHandler>();
+builder.Services.AddExceptionHandler<CustomExceptionHandler>();
 builder.Services.AddValidatorsFromAssembly(typeof(Program).Assembly);
 builder.Services.AddHealthChecks().AddNpgSql(builder.Configuration.GetConnectionString("Default")!);
 var app = builder.Build();

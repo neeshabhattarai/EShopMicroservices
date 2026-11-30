@@ -2,8 +2,7 @@ namespace Basket.Api.Models;
 
 public class ShoppingCart
 {
-    public Guid Id { get; set; }=Guid.NewGuid();
-
+    [Identity]
     public string UserName { get; set; }=string.Empty;
     public DateTime CreatedAt { get; set; }=DateTime.UtcNow;
 
