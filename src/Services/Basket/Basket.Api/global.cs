@@ -16,3 +16,5 @@ global using Basket.Api.Data;
 global using Basket.Api.Exception;
 global using FluentValidation;
 global using StackExchange.Redis;
+global using Microsoft.AspNetCore.Diagnostics.HealthChecks;
+global using HealthChecks.UI.Client;

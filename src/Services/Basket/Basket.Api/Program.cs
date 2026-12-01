@@ -22,10 +22,15 @@ builder.Services.AddStackExchangeRedisCache(opt =>
 {
     opt.Configuration = builder.Configuration.GetConnectionString("Redis")!;
 });
-
+builder.Services.AddHealthChecks().AddNpgSql(builder.Configuration.GetConnectionString("Default")!)
+  .AddRedis(builder.Configuration.GetConnectionString("Redis")!);
 var app = builder.Build();
 app.UseExceptionHandler();
 app.MapCarter();
 app.UseSwagger();
 app.UseSwaggerUI();
+app.UseHealthChecks("/health", new HealthCheckOptions
+{
+    ResponseWriter = UIResponseWriter.WriteHealthCheckUIResponse
+});
 app.Run();

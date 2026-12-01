@@ -1,50 +1,52 @@
 # Please refer https://aka.ms/HTTPSinContainer on how to setup an https developer certificate for your ASP.NET Core service.
 
 services:
-  # catalogapi:
-  #   image: catalogapi
-  #   build:
-  #     context: .
-  #     dockerfile: src/Services/Catalog/Catalog.Api/Dockerfile
-  #   ports:
-  #     - 5283:8080
-  #   environment:
-  #     - ASPNETCORE_ENVIRONMENT=Development
-  #     - ASPNETCORE_URLS=http://+:8080
-  #   depends_on:
-  #     - catalogdb
+  basketapi:
+    image: basketapi
+    build:
+      context: .
+      dockerfile: src/Services/Basket/Basket.Api/Dockerfile
+    ports:
+      - 5051:8080
+    depends_on:
+      - basketdb
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__Default=Host=basketdb;Database=basket;Username=test;Password=test;
+      - ConnectionStrings__Redis=redis:6379;
+      - ASPNETCORE_URLS=http://+:8080
+  catalogapi:
+    image: catalogapi
+    build:
+      context: .
+      dockerfile: src/Services/Catalog/Catalog.Api/Dockerfile
+    ports:
+      - 5050:8080
+    depends_on:
+      - catalogdb
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__Default=Host=catalogdb;Database=catalog;Username=test;Password=test;
+      - ASPNETCORE_URLS=http://+:8080
+  redis:
+    image: redis:latest
+    ports:
+      - 6379:6379
   catalogdb:
     container_name: catalogdb
-    image: postgres:16
+    image: postgres:latest
     ports:
       - 5432:5432
     environment:
       - POSTGRES_USER=test
       - POSTGRES_PASSWORD=test
       - POSTGRES_DB=catalog
-      - CONNECTION_STRING=Host=catalogdb;Port=5432;Database=catalog;Username=test;Password=test;
-    volumes:
-      - catalogdb_data:/var/lib/postgresql/data
   basketdb:
     container_name: basketdb
-    image: postgres:16
+    image: postgres:latest
     ports:
       - 5433:5432
     environment:
       - POSTGRES_USER=test
       - POSTGRES_PASSWORD=test
       - POSTGRES_DB=basket
-      # - CONNECTION_STRING=Host=basketdb;Port=5432;Database=basket;Username=test;Password=test;
-    volumes:
-      - basketdb_data:/var/lib/postgresql/data
-  redis:
-    container_name: redis
-    image: redis:latest
-    ports:
-      - 6379:6379
-    volumes:
-      - redis_data:/data
-volumes:
-  catalogdb_data:
-  basketdb_data:
-  redis_data:

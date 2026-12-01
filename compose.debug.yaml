@@ -1,15 +1,15 @@
 # Please refer https://aka.ms/HTTPSinContainer on how to setup an https developer certificate for your ASP.NET Core service.
 
 services:
-  catalogapi:
-    image: catalogapi
+  basketapi:
+    image: basketapi
     build:
       context: .
-      dockerfile: src/Services/Catalog/Catalog.Api/Dockerfile
+      dockerfile: src/Services/Basket/Basket.Api/Dockerfile
       args:
         - configuration=Debug
     ports:
-      - 5283:5283
+      - 5050:5050
     environment:
       - ASPNETCORE_ENVIRONMENT=Development
     volumes:
