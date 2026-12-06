@@ -41,6 +41,8 @@ services:
       - POSTGRES_USER=test
       - POSTGRES_PASSWORD=test
       - POSTGRES_DB=catalog
+    volumes:
+      - postgres_data:/var/lib/postgresql
   basketdb:
     container_name: basketdb
     image: postgres:latest
@@ -50,3 +52,19 @@ services:
       - POSTGRES_USER=test
       - POSTGRES_PASSWORD=test
       - POSTGRES_DB=basket
+  discountdb:
+    container_name: discountdb
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "Test@123"
+      MSSQL_PID: "Developer"
+    ports:
+      - "5434:1433"
+    volumes:
+      - mssql_data:/var/opt/mssql
+    restart: unless-stopped
+
+volumes:
+  mssql_data:
+  postgres_data:

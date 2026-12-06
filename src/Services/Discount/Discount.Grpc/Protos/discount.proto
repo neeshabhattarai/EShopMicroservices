@@ -1,14 +1,14 @@
 syntax = "proto3";
 
-option csharp_namespace= "Discount.Grpc";
+option csharp_namespace= "Discount.Grpc.Protos";
 
 package discount;
 
-service DiscountService{
+service DiscountProtoService{
     rpc GetDiscount(GetDiscountRequest) returns (CuponModels);
-    rpc CreateDiscount(CreateDiscountRequest) returns (CuponModels);
+    rpc CreateDiscount(CreateDiscountRequest) returns (CreateDiscountResponse);
     rpc UpdateDiscount(UpdateDiscountRequest) returns (CuponModels);
-    rpc DeleteDiscount(DeleteDiscountRequest) returns (CuponModels);
+    rpc DeleteDiscount(DeleteDiscountRequest) returns (DeleteDiscountResponse);
 }
 message CuponModels{
     int32 id = 1;
@@ -22,20 +22,26 @@ message GetDiscountRequest{
 }
 
 message GetDiscountResponse{
-    string productName = 1;
-    int32 amount = 2;
+    CuponModels Cupon = 1; 
 }
   
 message CreateDiscountRequest{
-    string productName = 1;
-    int32 amount = 2;
+   CuponModels Cupon = 1;
+}
+message CreateDiscountResponse{
+    CuponModels Cupon = 1;
 }
 
 message UpdateDiscountRequest{
     string productName = 1;
     int32 amount = 2;
+    string description = 3;
 }
 
 message DeleteDiscountRequest{
     string productName = 1;
+}
+
+message DeleteDiscountResponse{
+    bool success = 1;
 }
