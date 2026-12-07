@@ -13,8 +13,9 @@ services:
     environment:
       - ASPNETCORE_ENVIRONMENT=Development
       - ConnectionStrings__Default=Host=basketdb;Database=basket;Username=test;Password=test;
-      - ConnectionStrings__Redis=redis:6379;
+      - ConnectionStrings__Redis=redis:6379
       - ASPNETCORE_URLS=http://+:8080
+      - GrpcSettings__DiscountUrl=http://discountapi:5052
   catalogapi:
     image: catalogapi
     build:
@@ -64,7 +65,19 @@ services:
     volumes:
       - mssql_data:/var/opt/mssql
     restart: unless-stopped
-
+  discountapi:
+    image: discountapi
+    build:
+      context: .
+      dockerfile: src/Services/Discount/Discount.Grpc/Dockerfile
+    ports:
+      - 5052:5052
+    depends_on:
+      - discountdb
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__Default=Server=discountdb,1433;Database=discount;User Id=sa;Password=Test@123;TrustServerCertificate=True;
+      - ASPNETCORE_URLS=http://+:5052
 volumes:
   mssql_data:
   postgres_data:

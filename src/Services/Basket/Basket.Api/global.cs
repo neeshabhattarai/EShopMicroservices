@@ -18,3 +18,5 @@ global using FluentValidation;
 global using StackExchange.Redis;
 global using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 global using HealthChecks.UI.Client;
+global using Discount.Grpc.Protos;
+global using Grpc.Net.Client;

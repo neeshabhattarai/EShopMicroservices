@@ -21,11 +21,21 @@ public class ShoppingCartItemValidator:AbstractValidator<ShoppingCartItem>
         RuleFor(x => x.ImageUrl).NotEmpty().WithMessage("ImageUrl is required");
     }
 }
-public class StoreBasketHandler(IBasketRepository basketRepository) : ICommandHandler<StoreBasketCommand, StoreBasketResult>
+public class StoreBasketHandler(IBasketRepository basketRepository,DiscountProtoService.DiscountProtoServiceClient discountProto) : ICommandHandler<StoreBasketCommand, StoreBasketResult>
 {
     public async Task<StoreBasketResult> Handle(StoreBasketCommand request, CancellationToken cancellationToken)
     {
-        var result=await basketRepository.StoreBasket(request.Basket);
+        GetDiscounts(request.Basket);
+        var result = await basketRepository.StoreBasket(request.Basket);
         return new StoreBasketResult(result);
     }
+    public async void GetDiscounts(ShoppingCart basket)
+    {
+        foreach (var item in basket.Items)
+        {
+            var discount = await discountProto.GetDiscountAsync(new GetDiscountRequest { ProductName = item.ProductName });
+            item.Price -= (decimal) discount.Amount;
+        }
+    }
 }
+

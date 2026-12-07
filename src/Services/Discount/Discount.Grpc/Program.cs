@@ -2,7 +2,6 @@ using Discount.Grpc.Data;
 using Microsoft.EntityFrameworkCore;
 using Mapster;
 using Discount.Grpc.Services;
-// using Discount.Grpc.Services;
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDbContext<DiscountDbContext>(options =>
   options.UseSqlServer(builder.Configuration.GetConnectionString("Default")));
