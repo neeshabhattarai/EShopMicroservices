@@ -1,4 +1,6 @@
 using Ordering.Domain.Enum;
+using Ordering.Domain.Event;
+using Ordering.Domain.Interface;
 using Ordering.Domain.ValueObjects;
 namespace Ordering.Domain.Entity;
 
@@ -10,12 +12,16 @@ public class Order
     private readonly List<OrderItem> _items = new();
     public IReadOnlyCollection<OrderItem> Items => _items.AsReadOnly();
 
+    private readonly List<IDomainEvent> _domainEvents = new();
+
+    public IReadOnlyCollection<IDomainEvent> DomainEvents => _domainEvents.AsReadOnly();
+
     public Order(Guid customerId,ShippingAddress address)
     {
         if (customerId == Guid.Empty)
             throw new ArgumentException("Customer Id cannot be empty");
         if (address == null)
-            throw new ArgumentException("Address cannot be empty"); 
+            ArgumentNullException.ThrowIfNull(address);
         this.CustomerId = customerId;
         this.OrderId = Guid.NewGuid();
         this.Address = address;
@@ -47,18 +53,31 @@ public class Order
         if (OrderStatus == OrderStatus.Cancelled)
             throw new InvalidOperationException("Order is already cancelled.");
         this.OrderStatus = OrderStatus.Cancelled;
+        var cancelledEvent = new OrderCancelledEvent(OrderId);
+        _domainEvents.Add(cancelledEvent);
     }
-    
-    public void UpdateOrderItemQuantity(Guid orderItemId,int quantity)
+
+    public void UpdateOrderItemQuantity(Guid orderItemId, int quantity)
     {
-      if (OrderStatus == OrderStatus.Cancelled)
-        throw new InvalidOperationException("Cannot modify cancelled order");
+        if (OrderStatus == OrderStatus.Cancelled)
+            throw new InvalidOperationException("Cannot modify cancelled order");
         var item = _items.FirstOrDefault(val => val.Id == orderItemId);
         if (item == null)
         {
             throw new InvalidOperationException("Order Not Found");
         }
-        item.UpdateQuantity(quantity); 
+        item.UpdateQuantity(quantity);
+    }
+
+    public void ClearDomainEvents()
+    {
+        _domainEvents.Clear();
+    }
+
+    public void RaiseOrderCreatedDomainEvent()
+    {
+        var orderEvent = new OrderCreatedEvent(CustomerId, OrderId, TotalPrice);
+        _domainEvents.Add(orderEvent);
     }
 
     public decimal TotalPrice => _items.Sum(x => x.SubTotal);
