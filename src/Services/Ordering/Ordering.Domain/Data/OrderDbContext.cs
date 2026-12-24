@@ -9,4 +9,12 @@ public class OrderDbContext : DbContext
 
     }
     public DbSet<Order> Orders => Set<Order>();
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        base.OnModelCreating(modelBuilder);
+        modelBuilder.Entity<Order>(order =>
+        {
+            order.OwnsOne(x => x.Address);
+        });
+    }
 }

@@ -16,6 +16,11 @@ public class Order
 
     public IReadOnlyCollection<IDomainEvent> DomainEvents => _domainEvents.AsReadOnly();
 
+    private Order()
+    {
+        
+    }
+
     public Order(Guid customerId,ShippingAddress address)
     {
         if (customerId == Guid.Empty)
@@ -79,10 +84,21 @@ public class Order
         var orderEvent = new OrderCreatedEvent(CustomerId, OrderId, TotalPrice);
         _domainEvents.Add(orderEvent);
     }
+    public void ConfirmOrder()
+    {
+        if (OrderStatus != OrderStatus.Pending)
+            throw new InvalidOperationException("Only pending orders can be confirmed.");
+
+        if (_items.Count==0)
+            throw new InvalidOperationException("Cannot confirm an empty order.");
+        OrderStatus = OrderStatus.Confirmed;
+        _domainEvents.Add(new OrderConfirmedEvent(OrderId));
+
+    }
 
     public decimal TotalPrice => _items.Sum(x => x.SubTotal);
     public OrderStatus OrderStatus { get; private set; } = OrderStatus.Pending;
     public DateTime OrderDate { get; private set; } = DateTime.UtcNow;
 
-    public ShippingAddress Address{ get; private set; }
+    public ShippingAddress Address { get; private set; } = default!;
 }

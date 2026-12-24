@@ -2,15 +2,20 @@ namespace Ordering.Domain.ValueObjects;
 
 public class ShippingAddress
 {
-    public string Street { get;  } 
+    public string Street { get; private set; } =default!;
 
-    public string City { get; } 
+    public string City { get;private set;  }=default!; 
 
-    public string State { get; }
+    public string State { get;private set;  }=default!;
 
-    public string Country { get; }
+    public string Country { get;private set;  }=default!;
 
-    public string ZipCode{ get; }
+    public string ZipCode { get;private set;  }=default!;
+    
+    private ShippingAddress()
+    {
+        
+    }
 
     public ShippingAddress(string street,string city,string state, string country,string zipCode)
     {

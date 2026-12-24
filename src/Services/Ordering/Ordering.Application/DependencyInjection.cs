@@ -2,6 +2,8 @@ using Microsoft.Extensions.DependencyInjection;
 using BuildingBlocks;
 using BuildingBlocks.Behaviour;
 using BuildingBlocks.Logging;
+using Microsoft.AspNetCore.Components;
+using Ordering.Application.EventHandlers;
 
 namespace Ordering.Application;
 
@@ -11,10 +13,11 @@ public static class DependencyInjection
     {
         service.AddMediatR(c =>
         {
-            c.RegisterServicesFromAssemblies();
+            c.RegisterServicesFromAssembly(typeof(DependencyInjection).Assembly);
             c.AddOpenBehavior(typeof(ValidatorBehaviour<,>));
             c.AddOpenBehavior(typeof(LoggerGlobal<,>));
         });
+        service.AddScoped<DomainEventDispatcher>();
         return service;
     }
 }

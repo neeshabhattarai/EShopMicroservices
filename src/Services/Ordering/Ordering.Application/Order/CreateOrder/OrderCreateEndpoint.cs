@@ -1,12 +1,8 @@
 using Ordering.Domain.ValueObjects;
 using Ordering.Domain.Entity;
-using BuildingBlocks.CQRS;
 using BuildingBlocks;
 using MediatR;
-using System.Reflection.Metadata;
 using Ordering.Domain.Interface;
-using MapsterMapper;
-using Mapster;
 using Ordering.Application.EventHandlers;
 
 namespace Ordering.Application.Order.CreateOrder;
@@ -29,7 +25,6 @@ public class OrderCreateHandler(IOrderRepository repository,DomainEventDispatche
         }
         order.RaiseOrderCreatedDomainEvent();
          await repository.AddAsync(order);
-
         await dispatcher.DispatchEvent(order);
         return new CreateOrderResult(order.OrderId);
     }
