@@ -1,7 +1,7 @@
 using MediatR;
 using Ordering.Domain.Entity;
 
-namespace Ordering.Application.EventHandlers;
+namespace Ordering.Application.EventHandlers.DomainEvents;
 
 public class DomainEventDispatcher(IMediator mediator)
 {

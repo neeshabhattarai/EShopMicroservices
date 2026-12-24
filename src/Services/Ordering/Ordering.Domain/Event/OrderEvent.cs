@@ -11,7 +11,7 @@ public record OrderCancelledEvent(Guid OrderId) : IDomainEvent
 {
     public DateTime OccuredOn { get; } = DateTime.UtcNow;
 }
-public record OrderConfirmedEvent(Guid OrderId) : IDomainEvent
+public record OrderConfirmedEvent(Guid OrderId,Guid CustomerId,decimal TotalPrice) : IDomainEvent
 {
     public DateTime OccuredOn { get; } = DateTime.UtcNow;
 }

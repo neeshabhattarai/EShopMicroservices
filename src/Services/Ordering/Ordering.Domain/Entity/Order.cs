@@ -92,7 +92,7 @@ public class Order
         if (_items.Count==0)
             throw new InvalidOperationException("Cannot confirm an empty order.");
         OrderStatus = OrderStatus.Confirmed;
-        _domainEvents.Add(new OrderConfirmedEvent(OrderId));
+        _domainEvents.Add(new OrderConfirmedEvent(OrderId,CustomerId,TotalPrice));
 
     }
 

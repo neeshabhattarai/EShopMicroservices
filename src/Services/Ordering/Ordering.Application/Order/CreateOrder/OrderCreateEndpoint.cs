@@ -3,7 +3,7 @@ using Ordering.Domain.Entity;
 using BuildingBlocks;
 using MediatR;
 using Ordering.Domain.Interface;
-using Ordering.Application.EventHandlers;
+using Ordering.Application.EventHandlers.DomainEvents;
 
 namespace Ordering.Application.Order.CreateOrder;
 

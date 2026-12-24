@@ -1,7 +1,7 @@
 using MediatR;
 using Ordering.Domain.Event;
 
-namespace Ordering.Application.EventHandlers;
+namespace Ordering.Application.EventHandlers.DomainEvents;
 
 public class OrderCreatedEventHandler : INotificationHandler<OrderCreatedEvent>
 {

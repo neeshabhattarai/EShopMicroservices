@@ -3,7 +3,7 @@ using BuildingBlocks;
 using BuildingBlocks.Behaviour;
 using BuildingBlocks.Logging;
 using Microsoft.AspNetCore.Components;
-using Ordering.Application.EventHandlers;
+using Ordering.Application.EventHandlers.DomainEvents;
 
 namespace Ordering.Application;
 

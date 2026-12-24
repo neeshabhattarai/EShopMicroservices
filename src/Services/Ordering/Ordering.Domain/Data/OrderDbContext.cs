@@ -16,5 +16,13 @@ public class OrderDbContext : DbContext
         {
             order.OwnsOne(x => x.Address);
         });
+        modelBuilder.Entity<Order>(order =>
+        {
+            order.OwnsMany(x => x.Items, item =>
+            {
+                item.WithOwner().HasForeignKey("OrderId");
+                item.HasKey(x => x.Id);
+            });
+        });
     }
 }
