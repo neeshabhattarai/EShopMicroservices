@@ -12,7 +12,7 @@ public static class DependencyInjection
     public static  IServiceCollection AddInfastructure(this IServiceCollection service)
     {
         service.AddScoped<IOrderRepository, OrderRepository>();
-        service.AddSingleton<IIntegrationEventPublisher, RabbitMQIntegrationEventPublisher>();
+        service.AddSingleton<IIntegrationEventPublisher, RabbitMQPublisherConfiguration>();
         return service;
     }
 }

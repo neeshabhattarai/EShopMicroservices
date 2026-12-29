@@ -1,19 +1,22 @@
 using RabbitMQ.Client;
+using Microsoft.Extensions.Hosting;
 
 namespace Ordering.Infastructure.Messaging;
 
 public static class RabbitMQConnectionProvider
 {
-    public static async Task<IConnection> CreateAsync()
+    public static async  Task<IConnection> CreateAsync()
     {
-        var connectionFactory = new ConnectionFactory()
-        {
-            HostName = "127.0.0.1",
+        var factory = new ConnectionFactory(){
+            HostName = "localhost",
             Port = 5672,
             UserName = "guest",
             Password = "guest",
-            RequestedConnectionTimeout=TimeSpan.FromSeconds(10)
+            AutomaticRecoveryEnabled = true,
+            NetworkRecoveryInterval = TimeSpan.FromSeconds(10),
+            ConsumerDispatchConcurrency=5
         };
-        return await connectionFactory.CreateConnectionAsync();
+        return await factory.CreateConnectionAsync();
     }
+    
 }
