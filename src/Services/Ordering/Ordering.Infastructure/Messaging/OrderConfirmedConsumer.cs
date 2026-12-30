@@ -10,6 +10,7 @@ using System.Collections.Generic;
 using System.Net.Http.Headers;
 using System.Text.Json;
 using System.Threading.Channels;
+using Ordering.Domain.Interface;
 
 namespace Ordering.Infastructure.Messaging;
 
@@ -117,11 +118,12 @@ public class OrderConfirmedConsumer(IConnection connection,ILogger<OrderConfirme
                await channelLock.WaitAsync(stoppingToken);
             try
                 {
-                await channel.BasicAckAsync(
-                    deliveryTag: eventArgs.DeliveryTag,
-                    multiple: false,
-                    cancellationToken: stoppingToken
-                  );    
+                    await channel.BasicAckAsync(
+                        deliveryTag: eventArgs.DeliveryTag,
+                        multiple: false,
+                        cancellationToken: stoppingToken
+                      );
+
                     }
                     finally
                     {

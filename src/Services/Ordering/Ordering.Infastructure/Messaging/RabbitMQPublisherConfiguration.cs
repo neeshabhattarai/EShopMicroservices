@@ -1,28 +1,28 @@
 using System.Text.Json;
 using Ordering.Application.EventHandlers.IntegrationEvents.Common;
-using RabbitMQ.Client;
+using Ordering.Domain.Interface;
+using Ordering.Domain.Entity;
 
 namespace Ordering.Infastructure.Messaging;
 
-public class RabbitMQPublisherConfiguration(IConnection connection) : IIntegrationEventPublisher
+public class RabbitMQPublisherConfiguration(IMessageOrder messageOrder) : IIntegrationEventPublisher
 {
     public async Task PublishAsync<T>(T integrationEvent, CancellationToken cancellationToken) where T : class
     {
-        await using var channel = await connection.CreateChannelAsync();
-        var body = JsonSerializer.SerializeToUtf8Bytes(integrationEvent);
-        await channel.ExchangeDeclareAsync(
-            exchange: "order-exchange",
-            type: ExchangeType.Topic,
-            durable: true,
-            autoDelete: false,
-            cancellationToken: cancellationToken
+
+        var content = JsonSerializer.Serialize(integrationEvent);
+        
+        var exchange = "order-exchange";
+        var routingkey = "order.confirmed";
+        var messageBox = new OutboxMessage(
+            type:typeof(T).FullName!,
+            content: content,
+            exchange: exchange,
+            routingKey: routingkey,
+            messageId: Guid.NewGuid().ToString()
         );
-        await channel.BasicPublishAsync(
-            exchange: "order-exchange",
-            routingKey: "order.confirmed",
-            mandatory: true,
-            body: body,
-            cancellationToken: cancellationToken
-        );
+        await messageOrder.AddAsync(messageBox);
+
+        messageBox.MarkAsProcessed();
     }
 }

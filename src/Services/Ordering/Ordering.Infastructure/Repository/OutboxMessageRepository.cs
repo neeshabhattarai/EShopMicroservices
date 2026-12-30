@@ -21,4 +21,14 @@ public class OutboxMessageRepository(OrderDbContext context) : IMessageOrder
         }
         return messageDetail;
     }
+
+    public async Task<List<OutboxMessage>> GetPendingMessageAsync(CancellationToken cancellationToken)
+    {
+       return await context.OutboxMessages.Where(x => x.ProcessedOn == null).OrderBy(x => x.OccurredOn).Take(50).ToListAsync();
+    }
+
+    public async Task SaveChangesAsync(CancellationToken cancellationToken)
+    {
+        await context.SaveChangesAsync(cancellationToken);
+    }
 }
