@@ -28,5 +28,6 @@ public class OrderDbContext : DbContext
             });
         });
         modelBuilder.ApplyConfiguration(new OutboxMessageConfiguration());
+        modelBuilder.ApplyConfiguration(new ProcessedMessageConfiguraiton());
     }
 }

@@ -23,6 +23,5 @@ public class RabbitMQPublisherConfiguration(IMessageOrder messageOrder) : IInteg
         );
         await messageOrder.AddAsync(messageBox);
 
-        messageBox.MarkAsProcessed();
     }
 }
